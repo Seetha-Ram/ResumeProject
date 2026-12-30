@@ -1,0 +1,18 @@
+<html xmlns:th="http://www.w3.org/1999/xhtml">
+<body>
+<form th:action="@{/media}" th:object="${mediaForm}" method="post" enctype="multipart/form-data">
+    <label for="title">Title</label>
+    <input id="title" type="text" th:field="*{title}" />
+
+    <label for="photo">Photo</label>
+    <input id="photo" type="file" th:field="*{photo}" accept="image/*" />
+
+    <label for="video">Video</label>
+    <input id="video" type="file" th:field="*{video}" accept="video/*" />
+
+    <p th:if="${error}" th:text="${error}" style="color: red;"></p>
+
+    <button type="submit">Upload</button>
+</form>
+</body>
+</html>
