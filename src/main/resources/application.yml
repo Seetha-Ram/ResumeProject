@@ -23,6 +23,11 @@ spring:
       value-serializer: org.apache.kafka.common.serialization.StringSerializer
       acks: all           # Guarantees broker persisted the message
       retries: 3
+    consumer:
+      group-id: delivery-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
 
 app:
   inventory-service-url: http://localhost:8082
